@@ -368,49 +368,44 @@ body.ready #greet{opacity:.85}
 </section>
 
 <style>
-.feat{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:6vw;align-items:center;padding:60px 0 120px}
-.feat img{width:100%;aspect-ratio:3/2;object-fit:cover}
-.feat p{font-size:20px;line-height:1.9;text-align:right;margin:0}
-.feat p .w{transition:color .3s;color:#cfc8b8}.feat p .w.on{color:var(--ink)}
-.feat figcaption{margin-top:14px;padding-left:16px;position:relative}
-.feat figcaption::before,.gal figcaption::before{content:"";position:absolute;left:0;top:-4px;width:3px;height:3px;border-radius:50%;background:var(--ink)}
-.feat figure,.gal figure{margin:0}
 figcaption em{display:block;font:italic 400 19px var(--serif)}figcaption small{font:400 13px var(--sans);color:var(--mute)}
-.gal{position:relative;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:0 24px;padding-bottom:80px}
-.gal figure{margin-bottom:120px}
-.gal figure img{width:100%;object-fit:cover}
-.gal figcaption{margin-top:14px;padding-left:16px;position:relative}
-.gal .a{grid-column:2/7;margin-top:120px}.gal .a img{aspect-ratio:3/2}
-.gal .b{grid-column:8/12}.gal .b img{aspect-ratio:3/2}
-.gal .c{grid-column:7/13;margin-top:-40px}.gal .c img{aspect-ratio:3/2}
-.gal .d{grid-column:2/6;margin-top:-260px}.gal .d img{aspect-ratio:4/5}
 .close{text-align:center;padding:30px 0 130px}
 .close .k{font-size:22px;color:#55504a}
 .close h4{font:400 clamp(36px,4vw,54px)/1.1 var(--serif);margin:18px 0 56px;letter-spacing:.03em}
 .close .tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 52px;max-width:760px;margin:0 auto;border-top:1px dotted var(--line);text-align:left}
 .close .tabs a{display:flex;justify-content:space-between;align-items:center;padding:30px 0 28px;border-bottom:1px solid var(--ink);font:400 17px var(--sans);position:relative}
-@media(max-width:760px){.feat{grid-template-columns:minmax(0,1fr)}.feat p{text-align:left}.gal{display:block}.gal figure{margin:0 0 60px!important}.gal .b,.gal .d{width:78%;margin-left:auto!important}.close .tabs{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.close .tabs{grid-template-columns:minmax(0,1fr)}}
+.album{padding-bottom:70px}
+.photos{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 24px)/2);gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.photos figure{margin:0;scroll-snap-align:start}
+.photos img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.photos figcaption{padding:16px 0}
+@media(min-width:761px){.photos:not(:has(figure:nth-child(3)))+.arrows{display:none}}
+@media(max-width:760px){.album .photos+.arrows{display:flex}}
+.arrows{display:flex;gap:12px;justify-content:center}
+.arrows button{border:1px solid var(--line);border-radius:50%;width:48px;height:48px;font:24px var(--serif)}
+.arrows button:hover{background:var(--ink);color:var(--cream)}
+@media(max-width:760px){.photos{grid-auto-columns:100%}}
 </style>
 
 <!-- ============ N°02 GASTRONOMIA ============ -->
 <section id="gastronomia" data-nav="Gastronomía" data-tone="dark" data-snd="gastronomia">
-<div style="background:#b0aca5"><div class="stripWrap"><div class="strip" data-strip data-warp="top">
-<img src="img/p0.jpg" alt=""><img src="img/p139.jpg" alt=""><img src="img/p11.jpg" alt=""><img src="img/p206.jpg" alt=""><img src="img/p164.jpg" alt=""><img src="img/p5.jpg" alt=""><img src="img/p140.jpg" alt="">
-</div></div></div>
-<div class="big imr"><img data-par src="img/p138.jpg" alt="Comedor de madera con lámparas de mimbre" style="object-position:50% 40%"><h2 class="l" data-l>Sabores caseros,<br>platos saludables<br>y la calma de la sierra</h2><svg class="curve" viewBox="0 0 100 10" preserveAspectRatio="none"><path d="M0 10V7Q50-3 100 7V10Z" fill="#f4f1e6"/></svg></div>
+
+<div class="big imr"><img data-par src="img/p138.jpg" alt="Comedor de madera con lámparas de mimbre" style="object-position:50% 40%"><h2 class="l" data-l>Sabores caseros,<br>platos saludables<br>y la calma de las sierras</h2><svg class="curve" viewBox="0 0 100 10" preserveAspectRatio="none"><path d="M0 10V7Q50-3 100 7V10Z" fill="#f4f1e6"/></svg></div>
 </section>
 <section data-tone="light">
 <div class="wrap">
-<div class="intro"><div class="dl"></div></div>
-<div class="feat"><figure><img class="imr" data-warp="both" src="img/p139.jpg" alt="Desayuno en el salón comedor, frente al bosque" style="aspect-ratio:4/3;object-position:50% 40%"><figcaption><em>Desayunos con el bosque en la ventana.</em><small>Salón comedor</small></figcaption></figure>
-<p>Desayuno, alimentación saludable y experiencias gastronómicas. Una propuesta con sabores caseros, variedad de menúes y opciones vegetarianas, servida en un salón de madera abierto al verde.</p></div>
-<div class="gal">
-<figure class="a"><img class="imr" data-warp="both" src="img/p0.jpg" alt="Tostadas con huevo y salsa casera"><figcaption><em>Cocina de autor con producto local.</em><small>Experiencia gastronómica</small></figcaption></figure>
-<figure class="b"><img class="imr" data-warp="both" src="img/p164.jpg" alt="Patio de verano con mesas bajo una higuera"><figcaption><em>Mesas a la sombra de la higuera.</em><small>Patio de verano</small></figcaption></figure>
-<figure class="c"><img class="imr" data-warp="both" src="img/p11.jpg" alt="Tabla de panes, quesos y jamón crudo"><figcaption><em>Para compartir sin apuro.</em><small>Tapeo serrano</small></figcaption></figure>
-<figure class="d"><img class="imr" data-warp="both" src="img/p206.jpg" alt="Tartas de verduras con ensalada"><figcaption><em>Menúes saludables y vegetarianos.</em><small>Alimentación consciente</small></figcaption></figure>
+<div class="intro"><div class="dl"></div><h2 class="l" data-l>Restaurante serrano</h2><p>Desayunos, alimentación saludable y experiencias gastronómicas. Una propuesta con sabores caseros y cocina de autor con productos locales. Salón comedor con vista al parque, patio de verano y cerveza artesanal para compartir sin apuro.</p></div>
+<div class="album" role="region" aria-roledescription="carrusel" aria-label="Restaurante serrano">
+<div class="photos" tabindex="0">
+<figure><img loading="lazy" src="img/p139.jpg" alt="Desayuno en el salón comedor, frente al bosque"><figcaption><em>Desayunos con el bosque en la ventana.</em><small>Salón comedor</small></figcaption></figure>
+<figure><img loading="lazy" src="img/p0.jpg" alt="Tostadas con huevo y salsa casera"><figcaption><em>Cocina de autor con productos locales.</em><small>Experiencia gastronómica</small></figcaption></figure>
+<figure><img loading="lazy" src="img/p164.jpg" alt="Patio de verano con mesas bajo una higuera"><figcaption><em>Mesas a la sombra de la higuera.</em><small>Patio de verano</small></figcaption></figure>
+<figure><img loading="lazy" src="img/p11.jpg" alt="Tabla de panes, quesos y jamón crudo"><figcaption><em>Para compartir sin apuro.</em><small>Tapeo serrano</small></figcaption></figure>
+<figure><img loading="lazy" src="img/p206.jpg" alt="Tartas de verduras con ensalada"><figcaption><em>Menúes saludables y vegetarianos.</em><small>Alimentación consciente</small></figcaption></figure>
 </div>
-<div class="close"><div class="k rv">Para cada momento del día</div><h4 class="l" data-l>RESTAURANTE SERRANO</h4><div class="tabs rv"><a href="#paquetes">Media pensión <span class="circ"></span></a><a href="https://wa.me/5493525458946" target="_blank" rel="noopener">Reservar mesa <span class="circ"></span></a></div></div>
+<div class="arrows"><button aria-label="Foto anterior">←</button><button aria-label="Foto siguiente">→</button></div>
+</div>
 </div>
 </section>
 
@@ -600,7 +595,20 @@ html body #totop{bottom:calc(60px + env(safe-area-inset-bottom))}
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
-/* marcar todos los textos para el efecto letra por letra */
+$$('.album').forEach(album=>{
+ const track=$('.photos',album);
+ const [prev,next]=$$('button',album);
+ function move(dir){
+  const step=track.children[1].offsetLeft-track.children[0].offsetLeft;
+  const end=track.scrollWidth-track.clientWidth;
+  let left=track.scrollLeft+dir*step;
+  if(dir>0 && track.scrollLeft>=end-1)left=0;
+  if(dir<0 && track.scrollLeft<=1)left=end;
+  track.scrollTo({left,behavior:reduce?'instant':'smooth'});
+ }
+ prev.onclick=()=>move(-1);
+ next.onclick=()=>move(1);
+});
 const TXT='section p,section li,figcaption em,figcaption small,.pk h5,.tag,.kick,.k,.intro .tabs small,.close .k,#grupos small,.astro-tx small,.btx small,#destino .stat small,#destino .stats2 span,#destino .stats2 b,#index a small,#index a b,#index a .n,#paquetes .h small,.unit .crumb .c';
 $$(TXT).forEach(el=>{if(el.closest('#menu,#loader,#hero,#bt,#bs,footer')||el.id==='bt'||el.id==='bs'||el.hasAttribute('data-l'))return;if(el.parentElement.closest('[data-l]'))return;el.setAttribute('data-l','');el.dataset.g='1';el.classList.add('l');el.classList.remove('rv')});
 /* split letters / words */
