@@ -590,9 +590,29 @@ figcaption em{display:block;font:italic 400 19px var(--serif)}figcaption small{f
 </footer>
 
 <style>
+@media(max-width:760px){
+ #hero .logo{width:32vw}
+ #reserve{padding:8px;gap:4px;font-size:13px}
+ #reserve svg{width:21px}
+ .unit h3{font-size:min(11vw,52px)}
+ .intro{padding:32px 0}
+ .intro p,.unit .desc{font-size:18px;line-height:1.55}
+ .album{padding-bottom:40px}
+ .breathe{margin-bottom:50px}
+ #destino .stats2{display:grid}
+ #greet{bottom:calc(118px + env(safe-area-inset-bottom))}
+}
+@media(max-height:700px){
+ #hero h1{padding-bottom:12vh;font-size:min(9vw,10vh)}
+ #hero .play{top:58%}
+ #greet,#hero .scroll{display:none}
+}
 @media (orientation:landscape) and (max-height:560px){
 html body #hero .logo{width:min(110px,24vh);top:max(8px,env(safe-area-inset-top))}
-html body #hero h1{font-size:clamp(28px,11vh,58px);padding-top:16vh}
+html body #hero h1{font-size:9vh;padding-bottom:8vh}
+#hero .play{top:60%}
+#hero .play .ring{width:40px;height:40px}
+#hero .play b{display:none}
 html body #greet{display:none}
 html body #mbar{padding-top:3px;padding-bottom:max(6px,env(safe-area-inset-bottom))}html body #mbar a{gap:1px;font-size:9.5px}html body #mbar a svg{width:17px;height:17px}html body #mbar .res span{width:42px;height:42px;margin-top:-16px}
 html body #sound{bottom:calc(60px + env(safe-area-inset-bottom))!important}
