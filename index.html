@@ -474,22 +474,26 @@ figcaption em{display:block;font:italic 400 19px var(--serif)}figcaption small{f
 </section>
 
 <section id="astro" data-tone="dark"><div class="astro-stick"><div class="astro-tx wrap">
-<small class="sans">EXPERIENCIA NOCTURNA</small>
-<h3>Astro<em class="scr">Beer</em> Experience</h3>
-<p>Cerveza artesanal de la fábrica Montaraz y el cielo limpio de las sierras: noches de estrellas, constelaciones del sur y experiencia sonora en vivo.</p>
-<a href="https://instagram.com/alma_calma_cordoba" target="_blank" rel="noopener">Próximas fechas en Instagram <span class="circ"></span></a>
+<img class="montaraz" loading="lazy" src="img/web/logo-montaraz.webp" alt="Montaraz">
+<h3>Sunset · ASTROBEER <em class="scr">Experience</em></h3>
+<p>Una invitación a desconectar del ritmo cotidiano y volver a los ciclos de la naturaleza, la contemplación del cielo nocturno y el disfrute con todos los sentidos. A solo una hora de Córdoba capital, este evento combina visita y degustación de cerveza artesanal MONTARAZ, guía de astroturismo bajo el cielo limpio de Agua de Oro y una mágica experiencia sonora de cierre.</p>
+<p>Próxima fecha: viernes 22 de enero de 2027, desde las 18:30 h. <a href="https://www.instagram.com/alma_calma_cordoba/" target="_blank" rel="noopener noreferrer">Próximas fechas en Instagram.</a></p>
+<a href="https://wa.me/5493525458946" target="_blank" rel="noopener noreferrer">Consultar: paquete de estadía de dos noches con cena para dos.</a>
+<a href="https://www.perfil.com/noticias/cordoba/astrobeer-experience-vuelve-a-cordoba-con-su-segunda-edicion-para-celebrar-el-equinoccio-de-otono.phtml" target="_blank" rel="noopener noreferrer">Nota en Diario Perfil</a>
 </div></div></section>
 
 <style>
-#astro{position:relative;height:200vh;background:radial-gradient(ellipse at 60% 20%,#1b2740,#070b14 70%);color:#fff}
-.astro-stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+#astro{position:relative;background:#070b14;color:white}
+.astro-stick{position:relative;min-height:105svh;display:grid;align-items:center;overflow:hidden;background:linear-gradient(90deg,#070b14fa,#070b14c9 45%,transparent 92%),url(img/web/astrobeer-experiencia.webp) center 70%/cover}
+.montaraz{width:84px;border-radius:2px;padding:5px;background:white}
+@media(max-width:760px){.astro-stick{background:linear-gradient(transparent 10%,#070b14 38%),url(img/web/astrobeer-experiencia.webp) center top/100% auto no-repeat;padding-top:60vw}}
 .fx-sky{position:absolute;inset:0;width:100%;height:100%}
-.astro-tx{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:12vh;pointer-events:none}
+.astro-tx{position:relative;z-index:2;display:flex;flex-direction:column;gap:20px;padding:80px 0}
 .astro-tx>*{max-width:520px}.astro-tx a{pointer-events:auto}
 .astro-tx small{font-size:12px;letter-spacing:.14em;opacity:.7}
-.astro-tx h3{font:300 clamp(44px,5.4vw,78px)/1.05 var(--serif);margin:12px 0 18px}.astro-tx h3 em{color:#f1c97a;font-size:.95em}
-.astro-tx p{font-size:19px;line-height:1.8;opacity:.88;margin:0 0 22px}
-.astro-tx a{display:inline-flex;gap:12px;align-items:center;padding-bottom:10px;border-bottom:1px solid #fff9;font:400 15px var(--sans);width:max-content}
+.astro-tx h3{font:300 clamp(26px,7vw,48px)/1.05 var(--serif);margin:0}.astro-tx h3 em{color:#f1c97a;font-size:.95em}
+.astro-tx p{font-size:19px;line-height:1.6;margin:0}
+.astro-tx a{font:500 15px/1.6 var(--sans);color:#f1cf97;text-decoration:underline;text-underline-offset:4px}
 .breathe{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:6vw;margin:0 0 150px;padding:70px 6vw;background:radial-gradient(circle at 30% 50%,#e9e4d3,#f4f1e6 70%);border-radius:4px}
 .bwrap{position:relative;aspect-ratio:1;max-width:380px;width:100%;margin:auto;display:grid;place-items:center;color:#8a7552}
 .bf{width:62%;transform:scale(.72);opacity:.75}
