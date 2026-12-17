@@ -300,30 +300,16 @@ document.addEventListener('click', e => { const a = e.target.closest('a[href*="s
 
 /* ================= PUNTERO ================= */
 if (!touch) safe('puntero', () => {
-  document.documentElement.classList.add('has-cur');
-  const ring = document.createElement('div'), dot = document.createElement('div');
-  ring.className = 'cur-ring'; dot.className = 'cur-dot'; ring.innerHTML = '<span></span>'; document.body.append(ring, dot);
   const host = document.createElement('div'); host.className = 'fx-trail'; document.body.appendChild(host);
   const st = makeCanvas(host, 'fx-c', true), spr = glowSprite(255, 222, 160, 24);
-  let mx = innerWidth / 2, my = innerHeight / 2, rx = mx, ry = my, shown = false, lastX = mx, lastY = my;
+  let lastX = innerWidth / 2, lastY = innerHeight / 2;
   const sparks = [];
   addEventListener('pointermove', e => {
-    if (e.pointerType !== 'mouse') return; mx = e.clientX; my = e.clientY;
-    if (!shown) { shown = true; rx = mx; ry = my; document.documentElement.classList.add('cur-on'); }
+    if (e.pointerType !== "mouse") return; const {clientX: mx, clientY: my} = e;
     const d = Math.hypot(mx - lastX, my - lastY);
     if (d > 9) { lastX = mx; lastY = my; for (let i = 0; i < Math.min(3, d / 14); i++) sparks.push({ x: mx + rnd(-4, 4), y: my + rnd(-4, 4), vx: rnd(-.4, .4), vy: rnd(-.2, .6), l: 1, s: rnd(4, 9) }); }
-    const t = e.target.closest ? e.target : null;
-    const hot = t && t.closest('a,button,[role=button],label,select,input');
-    const hide = t && t.closest('.gs,#hero .hstick');
-    ring.classList.toggle('hot', !!hot && !hide); document.documentElement.classList.toggle('cur-hide', !!hide);
-    const dark = t && t.closest('[data-tone="dark"]') && !t.closest('[data-tone="light"]');
-    ring.classList.toggle('dk', !!dark); dot.classList.toggle('dk', !!dark);
   }, { passive: true });
-  document.addEventListener('pointerleave', () => document.documentElement.classList.remove('cur-on'));
-  addEventListener('pointerdown', () => ring.classList.add('down')); addEventListener('pointerup', () => ring.classList.remove('down'));
   loops.push(() => {
-    rx += (mx - rx) * .18; ry += (my - ry) * .18;
-    ring.style.transform = `translate3d(${rx}px,${ry}px,0)`; dot.style.transform = `translate3d(${mx}px,${my}px,0)`;
     const { x, W, H } = st; x.clearRect(0, 0, W, H); if (!sparks.length) return; x.globalCompositeOperation = 'lighter';
     for (let i = sparks.length - 1; i >= 0; i--) { const p = sparks[i]; p.x += p.vx; p.y += p.vy; p.l -= .03; if (p.l <= 0) { sparks.splice(i, 1); continue; } x.globalAlpha = p.l * .8; const z = p.s * p.l; x.drawImage(spr, p.x - z, p.y - z, z * 2, z * 2); }
     x.globalCompositeOperation = 'source-over'; x.globalAlpha = 1;
