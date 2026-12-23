@@ -295,7 +295,7 @@ $$('#reserve,#chat,#mbar .res').forEach(b => {
   b.addEventListener('pointerenter', () => AU.ding(.55));
   b.addEventListener('click', () => AU.ding(1));
 });
-document.addEventListener('click', e => { const a = e.target.closest('a[href*="nosquedamos.com.ar"]'); if (a) rain.burst(e.clientX, e.clientY); }, true);
+document.addEventListener('click', e => { const a = e.target.closest('a[href*="nosquedamos.com.ar"]'); if (a && !a.closest('.credits')) rain.burst(e.clientX, e.clientY); }, true);
 
 
 /* ================= PUNTERO ================= */
